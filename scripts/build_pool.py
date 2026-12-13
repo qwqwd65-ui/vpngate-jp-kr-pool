@@ -143,7 +143,7 @@ def main():
             name = "%s-%02d-%s-%s" % (cc, i, clean(r["HostName"]), suffix)
             node = {"name": name, "type": "openvpn", "server": o["server"],
                     "port": o["port"], "proto": o["proto"], "udp": False,
-                    "username": "vpn", "password": "vpn",
+                    "handshake-timeout": 30, "ping": 10, "ping-restart": 120,
                     "cipher": o["cipher"], "data-ciphers": [o["cipher"]],
                     "data-ciphers-fallback": o["cipher"], "auth": o["auth"],
                     "comp-lzo": "no", "ca": o["ca"]}
